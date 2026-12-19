@@ -149,6 +149,9 @@ if (window.gsap) {
         gsap.set(revealSelector, { autoAlpha: 1, y: 0, clearProps: "all" });
     } else {
         gsap.utils.toArray("main .section").forEach((section) => {
+            if (section.id === "certificates") {
+                return;
+            }
             const textTargets = section.querySelectorAll(revealSelector);
             if (!textTargets.length) {
                 return;
@@ -175,6 +178,73 @@ if (window.gsap) {
                 }
             });
         });
+
+        // Dedicated choreographed entrance for Certificates section
+        const certSection = document.getElementById("certificates");
+        if (certSection) {
+            const certHeaderTargets = certSection.querySelectorAll(".eyebrow, .section-heading h2, .cert-subtitle, .cert-stat, .cert-toolbar");
+            gsap.fromTo(
+                certHeaderTargets,
+                { autoAlpha: 0, y: 18 },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.65,
+                    stagger: 0.06,
+                    ease: "power3.out",
+                    clearProps: "transform",
+                    scrollTrigger: {
+                        trigger: certSection,
+                        start: "top 82%",
+                        once: true
+                    }
+                }
+            );
+
+            // Animated stat counters
+            certSection.querySelectorAll(".cert-stat-num[data-count]").forEach((el) => {
+                const target = Number(el.getAttribute("data-count")) || 0;
+                const counter = { val: 0 };
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 88%",
+                    once: true,
+                    onEnter: () => {
+                        gsap.to(counter, {
+                            val: target,
+                            duration: 0.9,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                el.textContent = String(Math.round(counter.val));
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Staggered credential card reveal
+            const certCards = certSection.querySelectorAll(".cert-card");
+            if (certCards.length) {
+                gsap.fromTo(
+                    certCards,
+                    { autoAlpha: 0, y: 26, scale: 0.96 },
+                    {
+                        autoAlpha: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.58,
+                        stagger: { amount: 0.45, from: "start" },
+                        ease: "power3.out",
+                        clearProps: "transform,opacity,visibility",
+                        scrollTrigger: {
+                            trigger: "#certGrid",
+                            start: "top 85%",
+                            once: true
+                        }
+                    }
+                );
+            }
+        }
 
         gsap.from("#skills .skill-chip", {
             scrollTrigger: {
@@ -203,6 +273,108 @@ if (skillsShowcase) {
 
     skillsShowcase.addEventListener("mousemove", updateSpotlight);
 }
+
+// Certificates interactive filters, sliding indicator, spotlight & subtle 3D tilt
+(function initCertificates() {
+    const filtersWrap = document.getElementById("certFilters");
+    const indicator = document.getElementById("certFilterIndicator");
+    const grid = document.getElementById("certGrid");
+    if (!filtersWrap || !grid) {
+        return;
+    }
+
+    const filterBtns = [...filtersWrap.querySelectorAll(".cert-filter-btn")];
+    const cards = [...grid.querySelectorAll(".cert-card")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    function moveIndicator(activeBtn) {
+        if (!indicator || !activeBtn) {
+            return;
+        }
+        indicator.style.width = `${activeBtn.offsetWidth}px`;
+        indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
+
+    const initialActive = filtersWrap.querySelector(".cert-filter-btn.active") || filterBtns[0];
+    requestAnimationFrame(() => moveIndicator(initialActive));
+    window.addEventListener("load", () => {
+        const current = filtersWrap.querySelector(".cert-filter-btn.active") || filterBtns[0];
+        moveIndicator(current);
+    });
+    window.addEventListener("resize", () => {
+        const current = filtersWrap.querySelector(".cert-filter-btn.active") || filterBtns[0];
+        moveIndicator(current);
+    });
+
+    filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter") || "all";
+
+            filterBtns.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("active", isActive);
+                b.setAttribute("aria-selected", String(isActive));
+            });
+            moveIndicator(btn);
+
+            const toShow = [];
+            cards.forEach((card) => {
+                const match = filter === "all" || card.getAttribute("data-category") === filter;
+                card.classList.toggle("is-hidden", !match);
+                if (match) {
+                    toShow.push(card);
+                }
+            });
+
+            if (window.gsap && !reducedMotion && toShow.length) {
+                gsap.fromTo(
+                    toShow,
+                    { autoAlpha: 0, y: 18, scale: 0.96 },
+                    {
+                        autoAlpha: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.42,
+                        stagger: 0.04,
+                        ease: "power2.out",
+                        overwrite: "auto",
+                        clearProps: "transform,opacity,visibility"
+                    }
+                );
+            }
+        });
+    });
+
+    if (finePointer && !reducedMotion) {
+        const maxTilt = 4.5;
+        cards.forEach((card) => {
+            card.addEventListener("mouseenter", () => {
+                card.classList.add("is-tilting");
+            });
+
+            card.addEventListener("mousemove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+                const px = x / rect.width;
+                const py = y / rect.height;
+
+                card.style.setProperty("--mx", `${x}px`);
+                card.style.setProperty("--my", `${y}px`);
+
+                const rotY = (px - 0.5) * maxTilt * 2;
+                const rotX = (0.5 - py) * maxTilt * 2;
+                card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.classList.remove("is-tilting");
+                card.style.transform = "";
+            });
+        });
+    }
+})();
 
 // Custom cursor glow trace
 window.addEventListener("mousemove", (event) => {

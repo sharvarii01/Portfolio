@@ -377,203 +377,380 @@
         </section>
 
         <section class="section" id="certificates">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">Certificates</p>
-                    <h2>Verified learning milestones.</h2>
+            <div class="cert-ambient" aria-hidden="true">
+                <span class="cert-orb cert-orb--1"></span>
+                <span class="cert-orb cert-orb--2"></span>
+            </div>
+            <div class="container cert-container">
+                <div class="cert-header">
+                    <div class="section-heading">
+                        <p class="eyebrow">Certificates</p>
+                        <h2>Verified learning milestones.</h2>
+                        <p class="cert-subtitle">Industry-recognized badges, coding assessments, and enterprise SAP
+                            credentials across full-stack, data, and AI workflows.</p>
+                    </div>
+                    <div class="cert-stats" aria-label="Certificate summary">
+                        <div class="cert-stat">
+                            <span class="cert-stat-num" data-count="13">13</span>
+                            <span class="cert-stat-label">Credentials</span>
+                        </div>
+                        <div class="cert-stat">
+                            <span class="cert-stat-num" data-count="6">6</span>
+                            <span class="cert-stat-label">Verified Online</span>
+                        </div>
+                        <div class="cert-stat">
+                            <span class="cert-stat-num" data-count="4">4</span>
+                            <span class="cert-stat-label">Tracks</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="certificate-showcase">
-                    <article class="cert-group reveal-item">
-                        <h3>SAP / ERP Certifications</h3>
-                        <ul class="cert-list" role="list">
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>SAP S/4HANA Essential Training</h4>
-                                    <p class="cert-issuer">Issuer: SAP Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2025</span>
-                                    <a href="assets/certificates/SAP%20S4HANA%20Essential%20Training%2C%20Cert%202.pdf"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>SAP ERP Essential Training</h4>
-                                    <p class="cert-issuer">Issuer: SAP Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2025</span>
-                                    <a href="assets/certificates/SAP%20ERP%20Essential%20Training%2C%20cert%203.pdf"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>Introducing Joule Studio</h4>
-                                    <p class="cert-issuer">Issuer: SAP Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="https://badger.learning.sap.com/verify/xomeg-nucib-tydan-hekin-cogel"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">Verify <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                        </ul>
+
+                <div class="cert-toolbar">
+                    <div class="cert-filters" id="certFilters" role="tablist" aria-label="Filter certificates by track">
+                        <span class="cert-filter-indicator" id="certFilterIndicator" aria-hidden="true"></span>
+                        <button type="button" class="cert-filter-btn active" data-filter="all" role="tab"
+                            aria-selected="true">All <span>13</span></button>
+                        <button type="button" class="cert-filter-btn" data-filter="sap" role="tab"
+                            aria-selected="false">SAP / ERP <span>3</span></button>
+                        <button type="button" class="cert-filter-btn" data-filter="data" role="tab"
+                            aria-selected="false">Programming &amp; Data <span>6</span></button>
+                        <button type="button" class="cert-filter-btn" data-filter="ai" role="tab"
+                            aria-selected="false">AI &amp; Engineering <span>2</span></button>
+                        <button type="button" class="cert-filter-btn" data-filter="web" role="tab"
+                            aria-selected="false">Web / Frontend <span>2</span></button>
+                    </div>
+                </div>
+
+                <div class="cert-cards-grid" id="certGrid">
+                    <article class="cert-card" data-category="sap" style="--cert-accent:#0ea5e9;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="cert-status cert-status--verified">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">SAP / ERP</span>
+                            <h3>Introducing Joule Studio</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> SAP
+                                Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="https://badger.learning.sap.com/verify/xomeg-nucib-tydan-hekin-cogel"
+                                target="_blank" rel="noreferrer" class="cert-cta">
+                                <span>Verify Badge</span><i class="fa-solid fa-arrow-up-right-from-square"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </article>
 
-                    <article class="cert-group reveal-item">
-                        <h3>Programming & Data</h3>
-                        <ul class="cert-list" role="list">
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>Python Certification</h4>
-                                    <p class="cert-issuer">Issuer: Online Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2025</span>
-                                    <a href="assets/certificates/Sharvari_python%2C%20cert%206.pdf" target="_blank"
-                                        rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>SQL Intermediate</h4>
-                                    <p class="cert-issuer">Issuer: SQL Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="assets/certificates/sql_intermediate%20certificate%2C%20cert%208.pdf"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>Statistics 101</h4>
-                                    <p class="cert-issuer">Issuer: Data Foundations</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2025</span>
-                                    <a href="assets/certificates/Statistics%20101%20Cert%201.pdf" target="_blank"
-                                        rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>Python (Basic)</h4>
-                                    <p class="cert-issuer">Issuer: HackerRank</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="https://www.hackerrank.com/certificates/iframe/291dc7611e2c"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">Verify <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>SQL (Basic)</h4>
-                                    <p class="cert-issuer">Issuer: HackerRank</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2025</span>
-                                    <a href="https://www.hackerrank.com/certificates/iframe/536b845645fb"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">Verify <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>SQL (Advanced)</h4>
-                                    <p class="cert-issuer">Issuer: HackerRank</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="https://www.hackerrank.com/certificates/iframe/6f89a5dd5492"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">Verify <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                        </ul>
+                    <article class="cert-card" data-category="ai" style="--cert-accent:#8b5cf6;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <span class="cert-status cert-status--verified">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">AI &amp; Engineering</span>
+                            <h3>Claude Code in Action</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                Claude Academy</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="https://academy.claude.com/verify/ee8986889b89b0005ad2a929e99769a0"
+                                target="_blank" rel="noreferrer" class="cert-cta">
+                                <span>Verify Badge</span><i class="fa-solid fa-arrow-up-right-from-square"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </article>
 
-                    <article class="cert-group reveal-item">
-                        <h3>Web Development / Frontend</h3>
-                        <ul class="cert-list" role="list">
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>HTML & CSS Certification</h4>
-                                    <p class="cert-issuer">Issuer: Frontend Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="assets/certificates/HTML_CSS%2C%20cert%205.pdf" target="_blank"
-                                        rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>JavaScript Certification</h4>
-                                    <p class="cert-issuer">Issuer: Frontend Learning</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2024</span>
-                                    <a href="assets/certificates/JavaScript%2C%20cert%204.pdf" target="_blank"
-                                        rel="noreferrer" class="cert-row-link">View <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                        </ul>
+                    <article class="cert-card" data-category="ai" style="--cert-accent:#8b5cf6;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <span class="cert-status cert-status--verified">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">AI &amp; Engineering</span>
+                            <h3>Software Engineer Intern</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                HackerRank</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="https://www.hackerrank.com/certificates/iframe/9afc7901f252" target="_blank"
+                                rel="noreferrer" class="cert-cta">
+                                <span>Verify Badge</span><i class="fa-solid fa-arrow-up-right-from-square"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </article>
 
-                    <article class="cert-group reveal-item">
-                        <h3>AI & Engineering</h3>
-                        <ul class="cert-list" role="list">
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>Claude Code in Action</h4>
-                                    <p class="cert-issuer">Issuer: Claude Academy</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="https://academy.claude.com/verify/ee8986889b89b0005ad2a929e99769a0"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">Verify <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                            <li class="cert-item">
-                                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                                <div class="cert-main">
-                                    <h4>Software Engineer Intern</h4>
-                                    <p class="cert-issuer">Issuer: HackerRank</p>
-                                </div>
-                                <div class="cert-meta">
-                                    <span class="cert-year">2026</span>
-                                    <a href="https://www.hackerrank.com/certificates/iframe/9afc7901f252"
-                                        target="_blank" rel="noreferrer" class="cert-row-link">Verify <i
-                                            class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </li>
-                        </ul>
+                    <article class="cert-card" data-category="data" style="--cert-accent:#10b981;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <span class="cert-status cert-status--verified">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Programming &amp; Data</span>
+                            <h3>SQL (Advanced)</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                HackerRank</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="https://www.hackerrank.com/certificates/iframe/6f89a5dd5492" target="_blank"
+                                rel="noreferrer" class="cert-cta">
+                                <span>Verify Badge</span><i class="fa-solid fa-arrow-up-right-from-square"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="data" style="--cert-accent:#10b981;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <span class="cert-status cert-status--verified">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Programming &amp; Data</span>
+                            <h3>Python (Basic)</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                HackerRank</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="https://www.hackerrank.com/certificates/iframe/291dc7611e2c" target="_blank"
+                                rel="noreferrer" class="cert-cta">
+                                <span>Verify Badge</span><i class="fa-solid fa-arrow-up-right-from-square"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="data" style="--cert-accent:#10b981;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-table"></i>
+                            </div>
+                            <span class="cert-status cert-status--verified">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Programming &amp; Data</span>
+                            <h3>SQL (Basic)</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                HackerRank</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2025</span>
+                            <a href="https://www.hackerrank.com/certificates/iframe/536b845645fb" target="_blank"
+                                rel="noreferrer" class="cert-cta">
+                                <span>Verify Badge</span><i class="fa-solid fa-arrow-up-right-from-square"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="sap" style="--cert-accent:#0ea5e9;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-cubes"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">SAP / ERP</span>
+                            <h3>SAP S/4HANA Essential Training</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> SAP
+                                Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2025</span>
+                            <a href="assets/certificates/SAP%20S4HANA%20Essential%20Training%2C%20Cert%202.pdf"
+                                target="_blank" rel="noreferrer" class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="sap" style="--cert-accent:#0ea5e9;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">SAP / ERP</span>
+                            <h3>SAP ERP Essential Training</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> SAP
+                                Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2025</span>
+                            <a href="assets/certificates/SAP%20ERP%20Essential%20Training%2C%20cert%203.pdf"
+                                target="_blank" rel="noreferrer" class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="data" style="--cert-accent:#10b981;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Programming &amp; Data</span>
+                            <h3>SQL Intermediate</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> SQL
+                                Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="assets/certificates/sql_intermediate%20certificate%2C%20cert%208.pdf"
+                                target="_blank" rel="noreferrer" class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="data" style="--cert-accent:#10b981;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Programming &amp; Data</span>
+                            <h3>Python Certification</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                Online Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2025</span>
+                            <a href="assets/certificates/Sharvari_python%2C%20cert%206.pdf" target="_blank"
+                                rel="noreferrer" class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="data" style="--cert-accent:#10b981;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Programming &amp; Data</span>
+                            <h3>Statistics 101</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Data
+                                Foundations</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2025</span>
+                            <a href="assets/certificates/Statistics%20101%20Cert%201.pdf" target="_blank"
+                                rel="noreferrer" class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="web" style="--cert-accent:#f59e0b;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-brands fa-html5"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Web / Frontend</span>
+                            <h3>HTML &amp; CSS Certification</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                Frontend Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2026</span>
+                            <a href="assets/certificates/HTML_CSS%2C%20cert%205.pdf" target="_blank" rel="noreferrer"
+                                class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card" data-category="web" style="--cert-accent:#f59e0b;">
+                        <span class="cert-spotlight" aria-hidden="true"></span>
+                        <div class="cert-card-top">
+                            <div class="cert-icon-wrap" aria-hidden="true">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+                            <span class="cert-status cert-status--pdf">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                            </span>
+                        </div>
+                        <div class="cert-card-body">
+                            <span class="cert-track">Web / Frontend</span>
+                            <h3>JavaScript Certification</h3>
+                            <p class="cert-issuer"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                Frontend Learning</p>
+                        </div>
+                        <div class="cert-card-footer">
+                            <span class="cert-year">2024</span>
+                            <a href="assets/certificates/JavaScript%2C%20cert%204.pdf" target="_blank" rel="noreferrer"
+                                class="cert-cta">
+                                <span>View PDF</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </article>
                 </div>
             </div>
