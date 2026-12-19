@@ -26,6 +26,7 @@ Personal portfolio website of **Sharvari Dhole**, B.Tech Computer Science Engine
 
 | Project | Links |
 | --- | --- |
+| **Revora** | [GitHub](https://github.com/sharvarii01/Revora) · [Live Demo](https://revora-drab.vercel.app/) |
 | **The Date Crew** | [GitHub](https://github.com/sharvarii01/TheDateCrew) · [Live Demo](https://the-date-crew.vercel.app/) |
 | **Nexora** | [GitHub](https://github.com/sharvarii01/Nexora) · [Live Demo](https://nexora-theta-ten.vercel.app/) |
 | **Bitezy** | [GitHub](https://github.com/sharvarii01/Bitezy) · [Live Demo](https://bitezy-one.vercel.app/) |
