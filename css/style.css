@@ -164,9 +164,13 @@ html[data-theme="light"] .cursor-glow {
 
 .site-header {
     position: sticky;
-    top: 1rem;
+    top: 0;
     z-index: 1000;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
 }
 
 .nav-shell {
@@ -174,8 +178,7 @@ html[data-theme="light"] .cursor-glow {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.8rem 1.2rem;
-    border-radius: 100px;
+    padding: 1rem 0;
 }
 
 .nav-right {
@@ -1721,7 +1724,7 @@ html[data-theme="dark"] .contact-form textarea {
     }
 
     .nav-shell {
-        padding: 0.6rem 2rem;
+        padding: 1rem 0;
     }
 
     .nav-links {
