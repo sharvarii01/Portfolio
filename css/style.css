@@ -888,200 +888,152 @@ html[data-theme="light"] .cert-filters {
 .cert-cards-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.15rem;
+    gap: 1.4rem;
+    align-items: stretch;
 }
 
 .cert-card {
-    --cert-accent: #3b82f6;
     --mx: 50%;
     --my: 50%;
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 228px;
-    padding: 1.35rem;
     border-radius: 18px;
     border: 1px solid var(--border);
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.014));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     overflow: hidden;
-    transform-style: preserve-3d;
     will-change: transform, opacity;
-    transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme="light"] .cert-card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.88));
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
 }
 
-/* Top accent hairline */
 .cert-card::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--cert-accent), transparent);
-    opacity: 0.45;
-    transition: opacity 0.35s ease, height 0.35s ease;
-    pointer-events: none;
-}
-
-/* Diagonal sheen sweep on hover */
-.cert-card::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 65%;
-    height: 100%;
-    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.09), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-}
-
-html[data-theme="light"] .cert-card::after {
-    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-}
-
-/* Mouse-following radial glow */
-.cert-spotlight {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(280px circle at var(--mx) var(--my),
-            color-mix(in srgb, var(--cert-accent) 18%, transparent 82%),
-            transparent 68%);
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand), #60a5fa);
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s ease;
     pointer-events: none;
-    z-index: 0;
+    z-index: 3;
 }
 
 .cert-card:hover {
-    border-color: color-mix(in srgb, var(--cert-accent) 55%, var(--border) 45%);
-    box-shadow:
-        0 18px 40px -14px rgba(0, 0, 0, 0.35),
-        0 0 0 1px color-mix(in srgb, var(--cert-accent) 22%, transparent 78%);
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--brand) 42%, var(--border) 58%);
+    box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.45);
 }
 
 html[data-theme="light"] .cert-card:hover {
-    box-shadow:
-        0 20px 38px -16px color-mix(in srgb, var(--cert-accent) 28%, rgba(15, 23, 42, 0.16)),
-        0 0 0 1px color-mix(in srgb, var(--cert-accent) 24%, transparent 76%);
+    box-shadow: 0 22px 44px -18px rgba(37, 99, 235, 0.22);
 }
 
 .cert-card:hover::before {
     opacity: 1;
-    height: 3px;
-}
-
-.cert-card:hover::after {
-    left: 155%;
-}
-
-.cert-card:hover .cert-spotlight {
-    opacity: 1;
-}
-
-.cert-card.is-tilting {
-    transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.08s ease-out;
 }
 
 .cert-card.is-hidden {
     display: none;
 }
 
-.cert-card-top,
-.cert-card-body,
-.cert-card-footer {
+/* Preview thumbnail header */
+.cert-preview {
     position: relative;
-    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: #f1f5f9;
+    overflow: hidden;
+    cursor: pointer;
 }
 
-.cert-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.1rem;
+html[data-theme="light"] .cert-preview {
+    background: #f8fafc;
 }
 
-.cert-icon-wrap {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 12px;
+.cert-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-preview-img--contain {
+    object-fit: contain;
+    padding: 0.7rem;
+    background: #890349;
+}
+
+.cert-card:hover .cert-preview-img {
+    transform: scale(1.045);
+}
+
+.cert-preview-overlay {
+    position: absolute;
+    inset: 0;
     display: grid;
     place-items: center;
-    font-size: 1.15rem;
-    color: var(--cert-accent);
-    background: color-mix(in srgb, var(--cert-accent) 13%, transparent 87%);
-    border: 1px solid color-mix(in srgb, var(--cert-accent) 28%, transparent 72%);
-    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--cert-accent) 45%, transparent 55%);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+    grid-auto-flow: column;
+    gap: 0.4rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.46);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
 }
 
-.cert-card:hover .cert-icon-wrap {
-    transform: translateY(-2px) scale(1.06) rotate(-4deg);
-    background: color-mix(in srgb, var(--cert-accent) 20%, transparent 80%);
-    box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--cert-accent) 60%, transparent 40%);
+.cert-preview:hover .cert-preview-overlay,
+.cert-preview:focus-visible .cert-preview-overlay {
+    opacity: 1;
 }
 
-.cert-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.34rem;
-    padding: 0.28rem 0.62rem;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.cert-status--verified {
-    color: #10b981;
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.28);
-}
-
-.cert-status--verified i {
-    animation: certPulse 2.6s ease-in-out infinite;
-}
-
-@keyframes certPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.18); opacity: 0.82; }
-}
-
-.cert-status--pdf {
-    color: var(--muted);
-    background: rgba(148, 163, 184, 0.11);
-    border: 1px solid var(--border);
-}
-
-.cert-card-body {
+/* Card content body */
+.cert-body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    padding: 1.25rem 1.3rem 1.3rem;
 }
 
-.cert-track {
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--cert-accent);
-    opacity: 0.92;
+.cert-badge-icon {
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.95rem;
+    font-size: 1rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--brand), #60a5fa);
+    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
-.cert-card-body h3 {
+.cert-card:hover .cert-badge-icon {
+    transform: scale(1.08) translateY(-1px);
+    box-shadow: 0 12px 22px -6px rgba(37, 99, 235, 0.65);
+}
+
+.cert-title {
     margin: 0;
-    font-size: 1.04rem;
+    font-size: 1.02rem;
     font-weight: 600;
     line-height: 1.32;
     letter-spacing: -0.015em;
@@ -1089,74 +1041,236 @@ html[data-theme="light"] .cert-card:hover {
 }
 
 .cert-issuer {
-    margin: 0.15rem 0 0;
+    margin: 0.45rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1.35;
+}
+
+.cert-year-text {
+    margin: 0.12rem 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.cert-desc {
+    margin: 0.7rem 0 0;
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.cert-desc.is-clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cert-read-more {
+    align-self: flex-start;
+    margin-top: 0.42rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--brand);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.cert-read-more:hover {
+    opacity: 0.78;
+    text-decoration: underline;
+}
+
+/* Action pill buttons footer */
+.cert-actions {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    border-top: 1px solid color-mix(in srgb, var(--border) 90%, transparent 10%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.cert-card .cert-read-more {
+    margin-bottom: 1.05rem;
+}
+
+.cert-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    padding: 0.54rem 0.85rem;
+    border-radius: 999px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1.5px solid color-mix(in srgb, var(--brand) 68%, var(--border) 32%);
+    color: var(--brand);
+    background: transparent;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
+}
+
+.cert-pill-btn i {
+    font-size: 0.74rem;
+}
+
+.cert-pill-btn:hover,
+.cert-pill-btn:focus-visible {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Full-size certificate preview modal */
+.cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.cert-modal[hidden] {
+    display: none;
+}
+
+.cert-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: certModalFade 0.25s ease;
+}
+
+.cert-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 95vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.65);
+    animation: certModalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes certModalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes certModalPop {
+    from { opacity: 0; transform: scale(0.94) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cert-modal-close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 2;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cert-modal-close:hover {
+    background: var(--brand);
+    transform: rotate(90deg);
+}
+
+.cert-modal-media {
+    background: #0f172a;
+    display: grid;
+    place-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .cert-modal-media {
+    background: #f1f5f9;
+}
+
+.cert-modal-media img {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    display: block;
+}
+
+.cert-modal-info {
+    padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.cert-modal-info h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text);
+}
+
+.cert-modal-meta {
+    margin: 0.35rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--brand);
+    font-weight: 500;
+}
+
+.cert-modal-id {
+    margin: 0.55rem 0 0;
     font-size: 0.78rem;
     color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
 }
 
-.cert-issuer i {
-    font-size: 0.72rem;
-    opacity: 0.75;
-}
-
-.cert-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent 20%);
-}
-
-.cert-year {
-    font-family: "Sora", sans-serif;
+.cert-modal-id code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    padding: 0.25rem 0.62rem;
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.1);
-    border: 1px solid var(--border);
+    padding: 0.14rem 0.42rem;
+    border-radius: 6px;
+    background: rgba(148, 163, 184, 0.14);
+    word-break: break-all;
 }
 
-.cert-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    padding: 0.38rem 0.78rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+.cert-modal-actions {
+    margin-top: 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
 }
 
-html[data-theme="light"] .cert-cta {
-    background: rgba(15, 23, 42, 0.03);
+.cert-modal-actions .cert-pill-btn {
+    padding: 0.6rem 1.15rem;
 }
 
-.cert-cta i {
-    font-size: 0.68rem;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+.cert-modal-actions .cert-pill-btn[hidden] {
+    display: none;
 }
 
-.cert-card:hover .cert-cta,
-.cert-cta:focus-visible {
-    background: var(--cert-accent);
-    border-color: var(--cert-accent);
-    color: #ffffff;
-}
-
-.cert-card:hover .cert-cta i,
-.cert-cta:focus-visible i {
-    transform: translate(2px, -1px);
+body.cert-modal-open {
+    overflow: hidden;
 }
 
 .timeline {
@@ -1724,8 +1838,8 @@ html[data-theme="dark"] .contact-form textarea {
     }
 
     .cert-card {
-        min-height: 205px;
-        padding: 1.2rem;
+        min-height: 0;
+        padding: 0;
     }
 
     #contact {

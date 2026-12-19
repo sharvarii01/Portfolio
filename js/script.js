@@ -286,7 +286,6 @@ if (skillsShowcase) {
     const filterBtns = [...filtersWrap.querySelectorAll(".cert-filter-btn")];
     const cards = [...grid.querySelectorAll(".cert-card")];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     function moveIndicator(activeBtn) {
         if (!indicator || !activeBtn) {
@@ -346,32 +345,107 @@ if (skillsShowcase) {
         });
     });
 
-    if (finePointer && !reducedMotion) {
-        const maxTilt = 4.5;
+    // Read more / Show less toggle on each card description
+    cards.forEach((card) => {
+        const readBtn = card.querySelector(".cert-read-more");
+        const desc = card.querySelector(".cert-desc");
+        if (readBtn && desc) {
+            readBtn.addEventListener("click", () => {
+                const expanded = !desc.classList.toggle("is-clamped");
+                readBtn.setAttribute("aria-expanded", String(expanded));
+                readBtn.textContent = expanded ? "Show less" : "Read more";
+            });
+        }
+    });
+
+    // Full-size Certificate Preview Modal (View button or clicking thumbnail)
+    const modal = document.getElementById("certModal");
+    if (modal) {
+        const modalImg = document.getElementById("certModalImg");
+        const modalTitle = document.getElementById("certModalTitle");
+        const modalIssuer = document.getElementById("certModalIssuer");
+        const modalDate = document.getElementById("certModalDate");
+        const modalIdWrap = document.getElementById("certModalIdWrap");
+        const modalId = document.getElementById("certModalId");
+        const modalPdf = document.getElementById("certModalPdf");
+        const modalVerify = document.getElementById("certModalVerify");
+        const closeEls = modal.querySelectorAll("[data-cert-close]");
+        let lastFocus = null;
+
+        function openCertModal(card) {
+            lastFocus = document.activeElement;
+            const title = card.getAttribute("data-title") || "";
+            const issuer = card.getAttribute("data-issuer") || "";
+            const date = card.getAttribute("data-date") || "";
+            const id = card.getAttribute("data-id") || "";
+            const img = card.getAttribute("data-img") || "";
+            const verify = card.getAttribute("data-verify") || "";
+            const pdf = card.getAttribute("data-pdf") || "";
+
+            modalImg.src = img;
+            modalImg.alt = `${title} certificate preview`;
+            modalTitle.textContent = title;
+            modalIssuer.textContent = issuer;
+            modalDate.textContent = date;
+
+            if (id) {
+                modalId.textContent = id;
+                modalIdWrap.hidden = false;
+            } else {
+                modalIdWrap.hidden = true;
+            }
+
+            if (pdf) {
+                modalPdf.href = pdf;
+                modalPdf.hidden = false;
+            } else {
+                modalPdf.hidden = true;
+            }
+
+            if (verify && verify !== pdf) {
+                modalVerify.href = verify;
+                modalVerify.hidden = false;
+                modalVerify.querySelector("span").textContent = "Verify Credential";
+            } else if (pdf) {
+                modalVerify.hidden = true;
+            } else {
+                modalVerify.href = verify || "#";
+                modalVerify.hidden = !verify;
+            }
+
+            modal.hidden = false;
+            document.body.classList.add("cert-modal-open");
+            const closeBtn = modal.querySelector(".cert-modal-close");
+            if (closeBtn) {
+                closeBtn.focus();
+            }
+        }
+
+        function closeCertModal() {
+            modal.hidden = true;
+            document.body.classList.remove("cert-modal-open");
+            modalImg.src = "";
+            if (lastFocus && typeof lastFocus.focus === "function") {
+                lastFocus.focus();
+            }
+        }
+
         cards.forEach((card) => {
-            card.addEventListener("mouseenter", () => {
-                card.classList.add("is-tilting");
-            });
+            const previewBtn = card.querySelector(".cert-preview");
+            const viewBtn = card.querySelector("[data-cert-view]");
+            if (previewBtn) {
+                previewBtn.addEventListener("click", () => openCertModal(card));
+            }
+            if (viewBtn) {
+                viewBtn.addEventListener("click", () => openCertModal(card));
+            }
+        });
 
-            card.addEventListener("mousemove", (event) => {
-                const rect = card.getBoundingClientRect();
-                const x = event.clientX - rect.left;
-                const y = event.clientY - rect.top;
-                const px = x / rect.width;
-                const py = y / rect.height;
-
-                card.style.setProperty("--mx", `${x}px`);
-                card.style.setProperty("--my", `${y}px`);
-
-                const rotY = (px - 0.5) * maxTilt * 2;
-                const rotX = (0.5 - py) * maxTilt * 2;
-                card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-5px)`;
-            });
-
-            card.addEventListener("mouseleave", () => {
-                card.classList.remove("is-tilting");
-                card.style.transform = "";
-            });
+        closeEls.forEach((el) => el.addEventListener("click", closeCertModal));
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !modal.hidden) {
+                closeCertModal();
+            }
         });
     }
 })();
