@@ -704,7 +704,7 @@ html[data-theme="light"] .project-tech span {
     height: 360px;
     top: -80px;
     right: -60px;
-    background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(17, 24, 39, 0.32) 0%, transparent 70%);
     animation: certOrbFloat1 16s ease-in-out infinite alternate;
 }
 
@@ -713,12 +713,12 @@ html[data-theme="light"] .project-tech span {
     height: 320px;
     bottom: -90px;
     left: -70px;
-    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(17, 24, 39, 0.24) 0%, transparent 70%);
     animation: certOrbFloat2 20s ease-in-out infinite alternate;
 }
 
 html[data-theme="light"] .cert-orb {
-    opacity: 0.14;
+    opacity: 0.1;
 }
 
 @keyframes certOrbFloat1 {
@@ -775,7 +775,7 @@ html[data-theme="light"] .cert-orb {
 
 .cert-stat:hover {
     transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--brand) 45%, var(--border) 55%);
+    border-color: color-mix(in srgb, var(--text) 35%, var(--border) 65%);
 }
 
 html[data-theme="light"] .cert-stat {
@@ -788,10 +788,7 @@ html[data-theme="light"] .cert-stat {
     font-size: clamp(1.45rem, 2.5vw, 1.85rem);
     font-weight: 700;
     line-height: 1.1;
-    background: linear-gradient(135deg, var(--text) 20%, var(--brand) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text);
 }
 
 .cert-stat-label {
@@ -919,7 +916,7 @@ html[data-theme="light"] .cert-card {
     position: absolute;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--brand), #60a5fa);
+    background: var(--text);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -928,12 +925,12 @@ html[data-theme="light"] .cert-card {
 
 .cert-card:hover {
     transform: translateY(-6px);
-    border-color: color-mix(in srgb, var(--brand) 42%, var(--border) 58%);
+    border-color: color-mix(in srgb, var(--text) 30%, var(--border) 70%);
     box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.45);
 }
 
 html[data-theme="light"] .cert-card:hover {
-    box-shadow: 0 22px 44px -18px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 22px 44px -18px rgba(17, 24, 39, 0.18);
 }
 
 .cert-card:hover::before {
@@ -1020,15 +1017,15 @@ html[data-theme="light"] .cert-preview {
     place-items: center;
     margin-bottom: 0.95rem;
     font-size: 1rem;
-    color: #ffffff;
-    background: linear-gradient(135deg, var(--brand), #60a5fa);
-    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+    color: var(--bg);
+    background: var(--text);
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .cert-card:hover .cert-badge-icon {
     transform: scale(1.08) translateY(-1px);
-    box-shadow: 0 12px 22px -6px rgba(37, 99, 235, 0.65);
+    box-shadow: 0 12px 22px -6px rgba(0, 0, 0, 0.45);
 }
 
 .cert-title {
@@ -1043,8 +1040,8 @@ html[data-theme="light"] .cert-preview {
 .cert-issuer {
     margin: 0.45rem 0 0;
     font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--brand);
+    font-weight: 600;
+    color: var(--text);
     line-height: 1.35;
 }
 
@@ -1078,7 +1075,7 @@ html[data-theme="light"] .cert-preview {
     font-family: "Poppins", sans-serif;
     font-size: 0.76rem;
     font-weight: 500;
-    color: var(--brand);
+    color: var(--text);
     cursor: pointer;
     transition: opacity 0.2s ease;
 }
@@ -1115,8 +1112,8 @@ html[data-theme="light"] .cert-preview {
     line-height: 1;
     cursor: pointer;
     text-decoration: none;
-    border: 1.5px solid color-mix(in srgb, var(--brand) 68%, var(--border) 32%);
-    color: var(--brand);
+    border: 1.5px solid color-mix(in srgb, var(--text) 72%, var(--border) 28%);
+    color: var(--text);
     background: transparent;
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
 }
@@ -1127,9 +1124,9 @@ html[data-theme="light"] .cert-preview {
 
 .cert-pill-btn:hover,
 .cert-pill-btn:focus-visible {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: #ffffff;
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
     transform: translateY(-1px);
 }
 
@@ -1197,7 +1194,7 @@ html[data-theme="light"] .cert-preview {
 }
 
 .cert-modal-close:hover {
-    background: var(--brand);
+    background: #111827;
     transform: rotate(90deg);
 }
 
@@ -1235,7 +1232,7 @@ html[data-theme="light"] .cert-modal-media {
     flex-wrap: wrap;
     gap: 0.45rem;
     font-size: 0.86rem;
-    color: var(--brand);
+    color: var(--text);
     font-weight: 500;
 }
 
