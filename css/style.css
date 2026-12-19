@@ -528,6 +528,18 @@ html[data-theme="light"] .project-card {
     grid-column: 1 / -1;
 }
 
+.project-card--no-media .project-content {
+    padding: 1.45rem 1.25rem 1.2rem;
+}
+
+.project-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
 .project-media {
     position: relative;
     display: block;
