@@ -37,7 +37,7 @@ localStorage.removeItem("theme");
     let height = 0;
     let dpr = 1;
     let particles = [];
-    const mouse = { x: null, y: null, radius: 145 };
+    const mouse = { x: null, y: null, radius: 185 };
 
     function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -49,20 +49,20 @@ localStorage.removeItem("theme");
         canvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const targetCount = Math.min(68, Math.max(26, Math.floor((width * height) / 21000)));
+        const targetCount = Math.min(95, Math.max(38, Math.floor((width * height) / 13500)));
         particles = Array.from({ length: targetCount }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.48,
-            vy: (Math.random() - 0.5) * 0.48,
-            r: Math.random() * 2 + 1.2,
-            alpha: Math.random() * 0.28 + 0.16
+            vx: (Math.random() - 0.5) * 0.72,
+            vy: (Math.random() - 0.5) * 0.72,
+            r: Math.random() * 2.2 + 1.8,
+            alpha: Math.random() * 0.26 + 0.36
         }));
     }
 
     function drawFrame() {
         ctx.clearRect(0, 0, width, height);
-        const linkDist = width < 640 ? 95 : 132;
+        const linkDist = width < 640 ? 115 : 165;
 
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
@@ -81,7 +81,7 @@ localStorage.removeItem("theme");
                     const dy = mouse.y - p.y;
                     const dist = Math.hypot(dx, dy);
                     if (dist > 0 && dist < mouse.radius) {
-                        const pull = ((mouse.radius - dist) / mouse.radius) * 0.015;
+                        const pull = ((mouse.radius - dist) / mouse.radius) * 0.022;
                         p.x -= dx * pull;
                         p.y -= dy * pull;
                     }
@@ -90,7 +90,7 @@ localStorage.removeItem("theme");
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(30, 41, 59, ${p.alpha})`;
+            ctx.fillStyle = `rgba(15, 23, 42, ${p.alpha})`;
             ctx.fill();
 
             for (let j = i + 1; j < particles.length; j++) {
@@ -99,12 +99,12 @@ localStorage.removeItem("theme");
                 const dy = p.y - q.y;
                 const dist = Math.hypot(dx, dy);
                 if (dist < linkDist) {
-                    const opacity = (1 - dist / linkDist) * 0.16;
+                    const opacity = (1 - dist / linkDist) * 0.34;
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(q.x, q.y);
-                    ctx.strokeStyle = `rgba(51, 65, 85, ${opacity})`;
-                    ctx.lineWidth = 0.85;
+                    ctx.strokeStyle = `rgba(30, 41, 59, ${opacity})`;
+                    ctx.lineWidth = 1.15;
                     ctx.stroke();
                 }
             }
@@ -114,12 +114,12 @@ localStorage.removeItem("theme");
                 const dy = p.y - mouse.y;
                 const dist = Math.hypot(dx, dy);
                 if (dist < mouse.radius) {
-                    const opacity = (1 - dist / mouse.radius) * 0.24;
+                    const opacity = (1 - dist / mouse.radius) * 0.55;
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(mouse.x, mouse.y);
                     ctx.strokeStyle = `rgba(15, 23, 42, ${opacity})`;
-                    ctx.lineWidth = 0.9;
+                    ctx.lineWidth = 1.35;
                     ctx.stroke();
                 }
             }

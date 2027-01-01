@@ -74,13 +74,13 @@ html[data-theme="light"] body {
     position: absolute;
     inset: -28px;
     background-image:
-        radial-gradient(circle, rgba(15, 23, 42, 0.12) 1.1px, transparent 1.3px),
-        linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+        radial-gradient(circle, rgba(15, 23, 42, 0.22) 1.25px, transparent 1.45px),
+        linear-gradient(to right, rgba(15, 23, 42, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.065) 1px, transparent 1px);
     background-size: 28px 28px, 112px 112px, 112px 112px;
-    mask-image: radial-gradient(ellipse 94% 80% at 50% 34%, #000 38%, rgba(0, 0, 0, 0.45) 78%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 94% 80% at 50% 34%, #000 38%, rgba(0, 0, 0, 0.45) 78%, transparent 100%);
-    animation: bgGridDrift 22s linear infinite;
+    mask-image: radial-gradient(ellipse 96% 85% at 50% 42%, #000 48%, rgba(0, 0, 0, 0.55) 85%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 96% 85% at 50% 42%, #000 48%, rgba(0, 0, 0, 0.55) 85%, transparent 100%);
+    animation: bgGridDrift 16s linear infinite;
 }
 
 @keyframes bgGridDrift {
@@ -91,42 +91,42 @@ html[data-theme="light"] body {
 .bg-aurora {
     position: absolute;
     border-radius: 50%;
-    filter: blur(82px);
+    filter: blur(72px);
     will-change: transform;
-    opacity: 0.85;
+    opacity: 0.92;
 }
 
 .bg-aurora--1 {
-    width: 48vw;
-    height: 48vw;
-    max-width: 640px;
-    max-height: 640px;
-    top: -14%;
-    left: -10%;
-    background: radial-gradient(circle, rgba(191, 219, 254, 0.72) 0%, transparent 70%);
-    animation: bgDrift1 14s ease-in-out infinite alternate;
-}
-
-.bg-aurora--2 {
-    width: 44vw;
-    height: 44vw;
-    max-width: 580px;
-    max-height: 580px;
-    top: 10%;
-    right: -10%;
-    background: radial-gradient(circle, rgba(221, 214, 254, 0.65) 0%, transparent 70%);
-    animation: bgDrift2 17s ease-in-out infinite alternate;
-}
-
-.bg-aurora--3 {
     width: 50vw;
     height: 50vw;
     max-width: 680px;
     max-height: 680px;
-    bottom: -20%;
+    top: -12%;
+    left: -8%;
+    background: radial-gradient(circle, rgba(147, 197, 253, 0.62) 0%, transparent 70%);
+    animation: bgDrift1 11s ease-in-out infinite alternate;
+}
+
+.bg-aurora--2 {
+    width: 46vw;
+    height: 46vw;
+    max-width: 620px;
+    max-height: 620px;
+    top: 10%;
+    right: -8%;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.58) 0%, transparent 70%);
+    animation: bgDrift2 13s ease-in-out infinite alternate;
+}
+
+.bg-aurora--3 {
+    width: 52vw;
+    height: 52vw;
+    max-width: 700px;
+    max-height: 700px;
+    bottom: -18%;
     left: 22%;
-    background: radial-gradient(circle, rgba(203, 213, 225, 0.72) 0%, transparent 70%);
-    animation: bgDrift3 19s ease-in-out infinite alternate;
+    background: radial-gradient(circle, rgba(165, 243, 252, 0.52) 0%, transparent 70%);
+    animation: bgDrift3 15s ease-in-out infinite alternate;
 }
 
 .bg-particles {
