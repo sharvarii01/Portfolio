@@ -262,11 +262,11 @@ if (introLoader && !prefersReducedMotion) {
         introLoader.classList.add("is-done");
         body.classList.remove("intro-active");
         playHeroReveal();
-    }, 1220);
+    }, 2650);
 
     setTimeout(() => {
         introLoader.classList.add("is-removed");
-    }, 2150);
+    }, 3750);
 } else {
     if (introLoader) {
         introLoader.classList.add("is-removed");
