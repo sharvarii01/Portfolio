@@ -1,8 +1,8 @@
+
 const html = document.documentElement;
 const body = document.body;
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-const themeToggle = document.getElementById("themeToggle");
 const backToTop = document.getElementById("backToTop");
 const progressBar = document.getElementById("scrollProgress");
 const form = document.getElementById("contactForm");
@@ -17,32 +17,132 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 }
 
-// Theme handling
-const storedTheme = localStorage.getItem("theme");
-if (storedTheme === "light" || storedTheme === "dark") {
-    html.setAttribute("data-theme", storedTheme);
-} else {
-    html.setAttribute("data-theme", "light");
-}
+// Force light mode only
+html.setAttribute("data-theme", "light");
+localStorage.removeItem("theme");
 
-function syncThemeIcon() {
-    const icon = themeToggle.querySelector("i");
-    if (html.getAttribute("data-theme") === "light") {
-        icon.className = "fa-solid fa-sun";
-    } else {
-        icon.className = "fa-solid fa-moon";
+// Animated interactive particle constellation background (light mode)
+(function initBgParticles() {
+    const canvas = document.getElementById("bgParticles");
+    if (!canvas) {
+        return;
     }
-}
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+        return;
+    }
 
-syncThemeIcon();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 145 };
 
-themeToggle.addEventListener("click", () => {
-    const current = html.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-    syncThemeIcon();
-});
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(68, Math.max(26, Math.floor((width * height) / 21000)));
+        particles = Array.from({ length: targetCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.48,
+            vy: (Math.random() - 0.5) * 0.48,
+            r: Math.random() * 2 + 1.2,
+            alpha: Math.random() * 0.28 + 0.16
+        }));
+    }
+
+    function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+        const linkDist = width < 640 ? 95 : 132;
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            if (!reducedMotion) {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < -10) p.x = width + 10;
+                if (p.x > width + 10) p.x = -10;
+                if (p.y < -10) p.y = height + 10;
+                if (p.y > height + 10) p.y = -10;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - p.x;
+                    const dy = mouse.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > 0 && dist < mouse.radius) {
+                        const pull = ((mouse.radius - dist) / mouse.radius) * 0.015;
+                        p.x -= dx * pull;
+                        p.y -= dy * pull;
+                    }
+                }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(30, 41, 59, ${p.alpha})`;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < linkDist) {
+                    const opacity = (1 - dist / linkDist) * 0.16;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.strokeStyle = `rgba(51, 65, 85, ${opacity})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.stroke();
+                }
+            }
+
+            if (mouse.x !== null && mouse.y !== null) {
+                const dx = p.x - mouse.x;
+                const dy = p.y - mouse.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < mouse.radius) {
+                    const opacity = (1 - dist / mouse.radius) * 0.24;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.strokeStyle = `rgba(15, 23, 42, ${opacity})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        if (!reducedMotion) {
+            requestAnimationFrame(drawFrame);
+        }
+    }
+
+    window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener("mouseleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+    });
+    window.addEventListener("resize", resize, { passive: true });
+
+    resize();
+    drawFrame();
+})();
 
 // Mobile menu
 menuToggle.addEventListener("click", () => {

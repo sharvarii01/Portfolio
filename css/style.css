@@ -46,19 +46,19 @@ html {
 body {
     font-family: "Poppins", system-ui, sans-serif;
     color: var(--text);
-    background: #06080f;
+    background: #f6f7fb;
     min-height: 100vh;
     line-height: 1.6;
     overflow-x: hidden;
     position: relative;
-    transition: background 0.4s ease, color 0.4s ease;
+    transition: color 0.4s ease;
 }
 
 html[data-theme="light"] body {
     background: #f6f7fb;
 }
 
-/* Layered architectural background (dot grid + ambient aurora + vignette) */
+/* Layered light-mode animated background (dot grid + aurora + interactive particles) */
 .bg-canvas {
     position: fixed;
     inset: 0;
@@ -66,115 +66,96 @@ html[data-theme="light"] body {
     pointer-events: none;
     overflow: hidden;
     background:
-        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(148, 163, 184, 0.14), transparent 70%),
-        linear-gradient(180deg, #070a12 0%, #05070c 52%, #080b14 100%);
-}
-
-html[data-theme="light"] .bg-canvas {
-    background:
-        radial-gradient(ellipse 95% 58% at 50% -12%, rgba(255, 255, 255, 0.95), transparent 72%),
-        linear-gradient(180deg, #f8f9fc 0%, #f2f4f8 55%, #eef1f7 100%);
+        radial-gradient(ellipse 95% 58% at 50% -12%, rgba(255, 255, 255, 0.96), transparent 72%),
+        linear-gradient(180deg, #f8f9fd 0%, #f1f4fa 55%, #edf1f8 100%);
 }
 
 .bg-grid {
     position: absolute;
-    inset: 0;
+    inset: -28px;
     background-image:
-        radial-gradient(circle, rgba(255, 255, 255, 0.11) 1px, transparent 1.25px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        radial-gradient(circle, rgba(15, 23, 42, 0.12) 1.1px, transparent 1.3px),
+        linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
     background-size: 28px 28px, 112px 112px, 112px 112px;
-    mask-image: radial-gradient(ellipse 92% 78% at 50% 30%, #000 35%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 30%, #000 35%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+    mask-image: radial-gradient(ellipse 94% 80% at 50% 34%, #000 38%, rgba(0, 0, 0, 0.45) 78%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 94% 80% at 50% 34%, #000 38%, rgba(0, 0, 0, 0.45) 78%, transparent 100%);
+    animation: bgGridDrift 22s linear infinite;
 }
 
-html[data-theme="light"] .bg-grid {
-    background-image:
-        radial-gradient(circle, rgba(15, 23, 42, 0.11) 1px, transparent 1.25px),
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+@keyframes bgGridDrift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(28px, 28px); }
 }
 
 .bg-aurora {
     position: absolute;
     border-radius: 50%;
-    filter: blur(95px);
+    filter: blur(82px);
     will-change: transform;
-    opacity: 0.55;
+    opacity: 0.85;
 }
 
 .bg-aurora--1 {
     width: 48vw;
     height: 48vw;
-    max-width: 620px;
-    max-height: 620px;
+    max-width: 640px;
+    max-height: 640px;
     top: -14%;
     left: -10%;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
-    animation: bgDrift1 24s ease-in-out infinite alternate;
+    background: radial-gradient(circle, rgba(191, 219, 254, 0.72) 0%, transparent 70%);
+    animation: bgDrift1 14s ease-in-out infinite alternate;
 }
 
 .bg-aurora--2 {
     width: 44vw;
     height: 44vw;
-    max-width: 560px;
-    max-height: 560px;
-    top: 12%;
-    right: -12%;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(15, 23, 42, 0) 70%);
-    animation: bgDrift2 28s ease-in-out infinite alternate;
+    max-width: 580px;
+    max-height: 580px;
+    top: 10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(221, 214, 254, 0.65) 0%, transparent 70%);
+    animation: bgDrift2 17s ease-in-out infinite alternate;
 }
 
 .bg-aurora--3 {
-    width: 52vw;
-    height: 52vw;
+    width: 50vw;
+    height: 50vw;
     max-width: 680px;
     max-height: 680px;
-    bottom: -22%;
-    left: 24%;
-    background: radial-gradient(circle, rgba(148, 163, 184, 0.14) 0%, rgba(15, 23, 42, 0) 70%);
-    animation: bgDrift3 32s ease-in-out infinite alternate;
+    bottom: -20%;
+    left: 22%;
+    background: radial-gradient(circle, rgba(203, 213, 225, 0.72) 0%, transparent 70%);
+    animation: bgDrift3 19s ease-in-out infinite alternate;
 }
 
-html[data-theme="light"] .bg-aurora {
-    opacity: 0.72;
-}
-
-html[data-theme="light"] .bg-aurora--1 {
-    background: radial-gradient(circle, rgba(199, 210, 254, 0.55) 0%, transparent 70%);
-}
-
-html[data-theme="light"] .bg-aurora--2 {
-    background: radial-gradient(circle, rgba(226, 232, 240, 0.78) 0%, transparent 70%);
-}
-
-html[data-theme="light"] .bg-aurora--3 {
-    background: radial-gradient(circle, rgba(224, 231, 255, 0.45) 0%, transparent 70%);
+.bg-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 @keyframes bgDrift1 {
     from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(7vw, 6vh) scale(1.12); }
+    to { transform: translate(14vw, 10vh) scale(1.15); }
 }
 
 @keyframes bgDrift2 {
     from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(-8vw, 10vh) scale(1.08); }
+    to { transform: translate(-15vw, 14vh) scale(1.12); }
 }
 
 @keyframes bgDrift3 {
     from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(6vw, -8vh) scale(1.1); }
+    to { transform: translate(12vw, -12vh) scale(1.14); }
 }
 
 .bg-vignette {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
-}
-
-html[data-theme="light"] .bg-vignette {
-    background: radial-gradient(ellipse 88% 78% at 50% 45%, transparent 52%, rgba(15, 23, 42, 0.06) 100%);
+    background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 52%, rgba(15, 23, 42, 0.055) 100%);
 }
 
 main,
