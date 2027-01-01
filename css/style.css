@@ -46,9 +46,7 @@ html {
 body {
     font-family: "Poppins", system-ui, sans-serif;
     color: var(--text);
-    background: linear-gradient(-45deg, var(--bg), var(--bg-alt), #080808, #0e0e0e);
-    background-size: 300% 300%;
-    animation: gradientShift 18s ease infinite;
+    background: #06080f;
     min-height: 100vh;
     line-height: 1.6;
     overflow-x: hidden;
@@ -57,8 +55,132 @@ body {
 }
 
 html[data-theme="light"] body {
-    background: linear-gradient(-45deg, var(--bg), var(--bg-alt), #e5e5e5, #ececec);
-    background-size: 300% 300%;
+    background: #f6f7fb;
+}
+
+/* Layered architectural background (dot grid + ambient aurora + vignette) */
+.bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(148, 163, 184, 0.14), transparent 70%),
+        linear-gradient(180deg, #070a12 0%, #05070c 52%, #080b14 100%);
+}
+
+html[data-theme="light"] .bg-canvas {
+    background:
+        radial-gradient(ellipse 95% 58% at 50% -12%, rgba(255, 255, 255, 0.95), transparent 72%),
+        linear-gradient(180deg, #f8f9fc 0%, #f2f4f8 55%, #eef1f7 100%);
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.11) 1px, transparent 1.25px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px, 112px 112px, 112px 112px;
+    mask-image: radial-gradient(ellipse 92% 78% at 50% 30%, #000 35%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 30%, #000 35%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+}
+
+html[data-theme="light"] .bg-grid {
+    background-image:
+        radial-gradient(circle, rgba(15, 23, 42, 0.11) 1px, transparent 1.25px),
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+}
+
+.bg-aurora {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    will-change: transform;
+    opacity: 0.55;
+}
+
+.bg-aurora--1 {
+    width: 48vw;
+    height: 48vw;
+    max-width: 620px;
+    max-height: 620px;
+    top: -14%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: bgDrift1 24s ease-in-out infinite alternate;
+}
+
+.bg-aurora--2 {
+    width: 44vw;
+    height: 44vw;
+    max-width: 560px;
+    max-height: 560px;
+    top: 12%;
+    right: -12%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: bgDrift2 28s ease-in-out infinite alternate;
+}
+
+.bg-aurora--3 {
+    width: 52vw;
+    height: 52vw;
+    max-width: 680px;
+    max-height: 680px;
+    bottom: -22%;
+    left: 24%;
+    background: radial-gradient(circle, rgba(148, 163, 184, 0.14) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: bgDrift3 32s ease-in-out infinite alternate;
+}
+
+html[data-theme="light"] .bg-aurora {
+    opacity: 0.72;
+}
+
+html[data-theme="light"] .bg-aurora--1 {
+    background: radial-gradient(circle, rgba(199, 210, 254, 0.55) 0%, transparent 70%);
+}
+
+html[data-theme="light"] .bg-aurora--2 {
+    background: radial-gradient(circle, rgba(226, 232, 240, 0.78) 0%, transparent 70%);
+}
+
+html[data-theme="light"] .bg-aurora--3 {
+    background: radial-gradient(circle, rgba(224, 231, 255, 0.45) 0%, transparent 70%);
+}
+
+@keyframes bgDrift1 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(7vw, 6vh) scale(1.12); }
+}
+
+@keyframes bgDrift2 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-8vw, 10vh) scale(1.08); }
+}
+
+@keyframes bgDrift3 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(6vw, -8vh) scale(1.1); }
+}
+
+.bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+html[data-theme="light"] .bg-vignette {
+    background: radial-gradient(ellipse 88% 78% at 50% 45%, transparent 52%, rgba(15, 23, 42, 0.06) 100%);
+}
+
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
 }
 
 /* Subtle Noise Texture overlay */
@@ -67,7 +189,7 @@ body::before {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    opacity: 0.03;
+    opacity: 0.025;
     pointer-events: none;
     z-index: 9999;
 }
@@ -151,7 +273,7 @@ a {
     height: 300px;
     border-radius: 50%;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
     opacity: 0.15;
     transform: translate(-50%, -50%);
     background: radial-gradient(circle, var(--brand) 0%, rgba(0, 0, 0, 0) 70%);
