@@ -1012,10 +1012,10 @@ html[data-theme="light"] .cert-preview {
 .cert-preview-overlay {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
-    grid-auto-flow: column;
-    gap: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
     font-family: "Poppins", sans-serif;
     font-size: 0.8rem;
     font-weight: 500;
