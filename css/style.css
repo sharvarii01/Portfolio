@@ -1000,6 +1000,11 @@ html[data-theme="light"] .cert-preview {
     background: #890349;
 }
 
+.cert-preview-img--white {
+    object-fit: contain;
+    background: #ffffff;
+}
+
 .cert-preview-img--top {
     object-position: top center;
     background: #ffffff;

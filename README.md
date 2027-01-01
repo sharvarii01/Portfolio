@@ -41,7 +41,7 @@ Personal portfolio website of **Sharvari Dhole**, B.Tech Computer Science Engine
 
 ## Certifications (13)
 
-- **SAP / ERP (3):** Introducing Joule Studio (SAP Learning), SAP S/4HANA Essential Training (LinkedIn Learning), SAP ERP Essential Training (LinkedIn Learning)
+- **SAP / ERP (3):** SAP Certified - Joule Studio Developer (SAP / Credly), SAP S/4HANA Essential Training (LinkedIn Learning), SAP ERP Essential Training (LinkedIn Learning)
 - **Programming & Data (6):** SQL (Advanced), SQL (Intermediate), SQL (Basic), Python (Basic) (HackerRank), Statistics 101 & Python (IBM Skills Network)
 - **AI & Engineering (2):** Claude Code in Action (Claude Academy), Software Engineer Intern (HackerRank)
 - **Web / Frontend (2):** HTML and CSS, JavaScript (Certiport / Pearson VUE)
