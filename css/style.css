@@ -474,6 +474,16 @@ html[data-theme="light"] .cursor-glow {
     max-width: 460px;
     min-height: 360px;
     justify-self: center;
+    will-change: transform, opacity;
+}
+
+.hero-panel.is-floating {
+    animation: heroFloat 6s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
 }
 
 .hero-gradient-card {
@@ -498,6 +508,7 @@ html[data-theme="light"] .cursor-glow {
     position: relative;
     z-index: 1;
     filter: saturate(1.02) contrast(1.03);
+    will-change: transform, clip-path;
 }
 
 .hero-gradient-card::after {

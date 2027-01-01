@@ -205,26 +205,57 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 // GSAP entrance and scroll animations
 if (window.gsap) {
-    // Subtle staggered entrance for hero copy
-    gsap.from(".hero-copy > *", {
-        y: 20,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.15
-    });
-
-    // Subtle entrance for hero panel
-    gsap.from(".hero-panel", {
-        y: 20,
-        opacity: 0,
-        duration: 0.9,
-        delay: 0.3,
-        ease: "power3.out"
-    });
-
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    if (!prefersReducedMotion) {
+        // Hero copy glides softly in from the left
+        gsap.from(".hero-copy > *", {
+            x: isMobile ? 0 : -40,
+            y: isMobile ? 20 : 0,
+            opacity: 0,
+            duration: 1.05,
+            ease: "power3.out",
+            stagger: 0.14,
+            clearProps: "transform"
+        });
+
+        // Hero photo card slides slowly in from the right and settles into a gentle float
+        const heroPanel = document.querySelector(".hero-panel");
+        gsap.from(".hero-panel", {
+            x: isMobile ? 0 : 96,
+            y: isMobile ? 28 : 16,
+            opacity: 0,
+            scale: 0.93,
+            rotation: isMobile ? 0 : 1.6,
+            duration: 1.35,
+            delay: 0.18,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            onComplete: () => {
+                if (heroPanel) {
+                    heroPanel.classList.add("is-floating");
+                }
+            }
+        });
+
+        // Smooth curtain reveal + slow zoom-out on the photo itself
+        gsap.fromTo(
+            ".hero-image",
+            {
+                scale: 1.16,
+                clipPath: "inset(0% 100% 0% 0% round 18px)"
+            },
+            {
+                scale: 1,
+                clipPath: "inset(0% 0% 0% 0% round 18px)",
+                duration: 1.55,
+                delay: 0.22,
+                ease: "power3.out",
+                clearProps: "transform,clipPath"
+            }
+        );
+    }
     const revealDistance = isMobile ? 12 : 20;
     const revealDuration = isMobile ? 0.7 : 0.85;
     const revealStagger = isMobile ? 0.1 : 0.14;
