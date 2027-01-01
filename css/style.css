@@ -43,6 +43,100 @@ html {
     100% { background-position: 0% 50%; }
 }
 
+/* Minimal silk-curtain intro loader */
+.intro-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse 75% 55% at 50% 45%, #ffffff 0%, #f4f6fb 70%, #ebeef5 100%);
+    transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-loader.is-done {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.intro-loader.is-removed {
+    display: none;
+}
+
+.intro-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.intro-kicker {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #6b7280;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: introFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.intro-name-mask {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+}
+
+.intro-name {
+    display: inline-block;
+    font-family: "Sora", sans-serif;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: #111827;
+    transform: translateY(110%);
+    animation: introSlideUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+.intro-line {
+    width: min(220px, 56vw);
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    margin-top: 0.35rem;
+}
+
+.intro-line-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #111827;
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: introLineSweep 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.12s forwards;
+}
+
+@keyframes introFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introSlideUp {
+    to { transform: translateY(0); }
+}
+
+@keyframes introLineSweep {
+    to { transform: scaleX(1); }
+}
+
+body.intro-active {
+    overflow: hidden;
+}
+
 body {
     font-family: "Poppins", system-ui, sans-serif;
     color: var(--text);
@@ -474,16 +568,6 @@ html[data-theme="light"] .cursor-glow {
     max-width: 460px;
     min-height: 360px;
     justify-self: center;
-    will-change: transform, opacity;
-}
-
-.hero-panel.is-floating {
-    animation: heroFloat 6s ease-in-out infinite;
-}
-
-@keyframes heroFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
 }
 
 .hero-gradient-card {
@@ -508,7 +592,6 @@ html[data-theme="light"] .cursor-glow {
     position: relative;
     z-index: 1;
     filter: saturate(1.02) contrast(1.03);
-    will-change: transform, clip-path;
 }
 
 .hero-gradient-card::after {

@@ -203,59 +203,80 @@ const sectionObserver = new IntersectionObserver(
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-// GSAP entrance and scroll animations
-if (window.gsap) {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+// Minimal silk-curtain intro loader + calm coordinated hero reveal
+const introLoader = document.getElementById("introLoader");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!prefersReducedMotion) {
-        // Hero copy glides softly in from the left
-        gsap.from(".hero-copy > *", {
-            x: isMobile ? 0 : -40,
-            y: isMobile ? 20 : 0,
-            opacity: 0,
-            duration: 1.05,
-            ease: "power3.out",
-            stagger: 0.14,
-            clearProps: "transform"
-        });
-
-        // Hero photo card slides slowly in from the right and settles into a gentle float
-        const heroPanel = document.querySelector(".hero-panel");
-        gsap.from(".hero-panel", {
-            x: isMobile ? 0 : 96,
-            y: isMobile ? 28 : 16,
-            opacity: 0,
-            scale: 0.93,
-            rotation: isMobile ? 0 : 1.6,
-            duration: 1.35,
-            delay: 0.18,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            onComplete: () => {
-                if (heroPanel) {
-                    heroPanel.classList.add("is-floating");
-                }
-            }
-        });
-
-        // Smooth curtain reveal + slow zoom-out on the photo itself
-        gsap.fromTo(
-            ".hero-image",
-            {
-                scale: 1.16,
-                clipPath: "inset(0% 100% 0% 0% round 18px)"
-            },
-            {
-                scale: 1,
-                clipPath: "inset(0% 0% 0% 0% round 18px)",
-                duration: 1.55,
-                delay: 0.22,
-                ease: "power3.out",
-                clearProps: "transform,clipPath"
-            }
-        );
+function playHeroReveal() {
+    if (!window.gsap || prefersReducedMotion) {
+        return;
     }
+
+    gsap.fromTo(
+        ".hero-copy > *",
+        { y: 22, opacity: 0 },
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            stagger: 0.1,
+            clearProps: "transform,opacity"
+        }
+    );
+
+    gsap.fromTo(
+        ".hero-panel",
+        { y: 24, opacity: 0, scale: 0.96 },
+        {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.95,
+            delay: 0.12,
+            ease: "power3.out",
+            clearProps: "transform,opacity"
+        }
+    );
+
+    gsap.fromTo(
+        ".hero-image",
+        { scale: 1.06 },
+        {
+            scale: 1,
+            duration: 1.15,
+            delay: 0.12,
+            ease: "power2.out",
+            clearProps: "transform"
+        }
+    );
+}
+
+if (introLoader && !prefersReducedMotion) {
+    body.classList.add("intro-active");
+    if (window.gsap) {
+        gsap.set(".hero-copy > *, .hero-panel", { opacity: 0 });
+    }
+
+    setTimeout(() => {
+        introLoader.classList.add("is-done");
+        body.classList.remove("intro-active");
+        playHeroReveal();
+    }, 1220);
+
+    setTimeout(() => {
+        introLoader.classList.add("is-removed");
+    }, 2150);
+} else {
+    if (introLoader) {
+        introLoader.classList.add("is-removed");
+    }
+    playHeroReveal();
+}
+
+// GSAP scroll animations
+if (window.gsap) {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const revealDistance = isMobile ? 12 : 20;
     const revealDuration = isMobile ? 0.7 : 0.85;
     const revealStagger = isMobile ? 0.1 : 0.14;
